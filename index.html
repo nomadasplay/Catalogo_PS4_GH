@@ -29,26 +29,23 @@
       z-index: 50;
       backdrop-filter: blur(10px);
     }
-    .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .header-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-group { display: flex; align-items: center; gap: 14px; }
     .brand-logo { height: 46px; width: auto; object-fit: contain; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4)); }
     .header-titles { text-align: left; }
     .header-titles h1 { font-size: 1.3rem; letter-spacing: 0.5px; color: #fff; line-height: 1.1; }
     .header-titles p { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
-    .featured-section { max-width: 1200px; margin: 18px auto 6px; padding: 0 16px; }
-    .section-label { font-size: 0.9rem; font-weight: 700; color: var(--accent-glow); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-    .featured-track { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
-    .featured-track::-webkit-scrollbar { height: 5px; }
-    .featured-track::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
-    .feat-card { flex: 0 0 135px; background: linear-gradient(145deg, #131d33, #0d1322); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease; }
-    .feat-card:hover { transform: translateY(-3px); border-color: var(--accent-glow); }
-    .feat-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
-    .feat-title { padding: 6px 8px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e2e8f0; }
-    .controls { max-width: 1200px; margin: 14px auto 10px; padding: 0 16px; display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 768px) { .controls { grid-template-columns: 2fr 1fr 1fr; } }
+    .social-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .social-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); color: #f8fafc; text-decoration: none; font-size: 0.8rem; font-weight: 600; transition: all 0.18s ease; }
+    .social-btn:hover { transform: translateY(-2px); border-color: var(--accent-glow); background: rgba(56, 189, 248, 0.18); }
+    .social-btn.wa { background: rgba(37, 211, 102, 0.15); border-color: rgba(37, 211, 102, 0.4); color: #4ade80; }
+    .social-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    @media (max-width: 767px) { .header-inner { justify-content: center; text-align: center; } .social-links { justify-content: center; width: 100%; } }
     input, select { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem; outline: none; }
     input:focus, select:focus { border-color: var(--accent-glow); }
     .pills-wrap { max-width: 1200px; margin: 0 auto 14px; padding: 0 16px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
     .pills-wrap::-webkit-scrollbar { display: none; }
+    @media (min-width: 768px) { .pills-wrap { flex-wrap: wrap; overflow-x: visible; } }
     .pill { flex: 0 0 auto; padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
     .pill:hover { border-color: var(--accent-glow); color: #fff; }
     .pill.active { background: var(--accent); border-color: var(--accent-glow); color: #fff; }
@@ -99,11 +96,15 @@
 <body>
 <header>
   <div class="header-inner">
-    <img src="logo_empresa.png" alt="Nómadas Play" class="brand-logo" />
-    <div class="header-titles">
-      <h1>Nómadas Play • Catálogo PS4</h1>
-      <p>Toca las carátulas para ver detalles o arma tu lista por WhatsApp</p>
+    <div class="brand-group">
+      <img src="logo_empresa.png" alt="Nómadas Play" class="brand-logo" />
+      <div class="header-titles">
+        <h1>Nómadas Play • Catálogo PS4</h1>
+        <p>Toca las carátulas para ver detalles o arma tu lista por WhatsApp</p>
+      </div>
     </div>
+
+    <div class="social-links" id="socialLinks"></div>
   </div>
 </header>
 
@@ -175,6 +176,24 @@
   const WHATSAPP_NUMBER = "584125407918";
   const FOLDER_IMAGES = "portadas/";
   const WA_BASE = "https://wa.me" + "/";
+  const URL_WA_HEADER = "https://wa.me" + "/584125407918?text=%F0%9F%9A%80%20Hola.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20";
+  const URL_IG_HEADER = "https://www.instagram.com" + "/nomadasplay/";
+  const URL_TT_HEADER = "https://tiktok.com" + "/@nomadasplay";
+
+  document.getElementById('socialLinks').innerHTML = `
+    <a class="social-btn wa" href="${URL_WA_HEADER}" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12.03 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.45 1.27 4.94L2 22l5.2-1.36c1.43.78 3.07 1.23 4.83 1.23 5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.82 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+      0412-5407918
+    </a>
+    <a class="social-btn" href="${URL_IG_HEADER}" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+      @nomadasplay
+    </a>
+    <a class="social-btn" href="${URL_TT_HEADER}" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+      TikTok
+    </a>
+  `;
 
   const FEATURED_KEYWORDS = [
     "black ops 6", "fc 27", "god of war - ragnarok", "grand theft auto v",
