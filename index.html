@@ -3,131 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo Digital PS4 | Nómadas Play</title>
+  <title>Nómadas Play | Catálogo Digital PS4</title>
+  <link rel="icon" type="image/png" href="logo_empresa.png" />
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131a2a;
+      --bg: #070b14;
+      --card: #111827;
       --card-hover: #1a243b;
       --accent: #0070d1;
-      --accent-glow: #00a8ff;
+      --accent-glow: #38bdf8;
       --whatsapp: #25d366;
-      --text: #f1f5f9;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --border: #1e293b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
     header {
-      background: linear-gradient(135deg, #001f4d 0%, #0b0f19 100%);
+      background: linear-gradient(180deg, #002359 0%, rgba(7, 11, 20, 0.96) 100%);
       border-bottom: 1px solid var(--border);
-      padding: 20px 16px;
-      text-align: center;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
-    header h1 { font-size: 1.45rem; letter-spacing: 0.5px; color: #fff; }
-    header p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-    .controls {
-      max-width: 1200px;
-      margin: 16px auto;
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 768px) { .controls { grid-template-columns: 2fr 1fr 1fr 1fr; } }
-    input, select {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
+    .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .brand-logo { height: 46px; width: auto; object-fit: contain; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4)); }
+    .header-titles { text-align: left; }
+    .header-titles h1 { font-size: 1.3rem; letter-spacing: 0.5px; color: #fff; line-height: 1.1; }
+    .header-titles p { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .featured-section { max-width: 1200px; margin: 18px auto 6px; padding: 0 16px; }
+    .section-label { font-size: 0.9rem; font-weight: 700; color: var(--accent-glow); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .featured-track { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+    .featured-track::-webkit-scrollbar { height: 5px; }
+    .featured-track::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+    .feat-card { flex: 0 0 135px; background: linear-gradient(145deg, #131d33, #0d1322); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease; }
+    .feat-card:hover { transform: translateY(-3px); border-color: var(--accent-glow); }
+    .feat-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+    .feat-title { padding: 6px 8px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e2e8f0; }
+    .controls { max-width: 1200px; margin: 14px auto 10px; padding: 0 16px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) { .controls { grid-template-columns: 2fr 1fr 1fr; } }
+    input, select { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem; outline: none; }
     input:focus, select:focus { border-color: var(--accent-glow); }
-    .stats-bar {
-      max-width: 1200px;
-      margin: 0 auto 14px;
-      padding: 0 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
+    .pills-wrap { max-width: 1200px; margin: 0 auto 14px; padding: 0 16px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .pills-wrap::-webkit-scrollbar { display: none; }
+    .pill { flex: 0 0 auto; padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .pill:hover { border-color: var(--accent-glow); color: #fff; }
+    .pill.active { background: var(--accent); border-color: var(--accent-glow); color: #fff; }
+    .stats-bar { max-width: 1200px; margin: 0 auto 12px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; font-size: 0.83rem; color: var(--muted); }
+    .grid { max-width: 1200px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (min-width: 600px) { .grid { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 900px) { .grid { grid-template-columns: repeat(5, 1fr); gap: 18px; } }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.18s ease, border-color 0.18s ease; }
     .card:hover { transform: translateY(-4px); border-color: var(--accent-glow); background: var(--card-hover); }
     .card.selected { border: 2px solid var(--whatsapp); }
-    .cover-wrap {
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      background: #070a12;
-      position: relative;
-      overflow: hidden;
-    }
-    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .badge-gb {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(11, 15, 25, 0.88);
-      color: #38bdf8;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
+    .cover-wrap { width: 100%; aspect-ratio: 2 / 3; background: #050811; position: relative; overflow: hidden; cursor: pointer; }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .cover-wrap:hover img { transform: scale(1.04); }
+    .badge-gb { position: absolute; bottom: 8px; right: 8px; background: rgba(7, 11, 20, 0.9); color: var(--accent-glow); font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.35); }
     .info { padding: 10px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 8px; }
-    .title { font-size: 0.9rem; font-weight: 600; line-height: 1.25; color: #fff; }
+    .title { font-size: 0.9rem; font-weight: 600; line-height: 1.25; color: #fff; cursor: pointer; }
     .tags { display: flex; flex-wrap: wrap; gap: 5px; }
     .tag { font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); color: var(--muted); }
     .tag.multi { background: rgba(37, 211, 102, 0.14); color: #4ade80; }
-    .btn-add {
-      width: 100%;
-      padding: 8px;
-      border: none;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
+    .btn-add { width: 100%; padding: 8px; border: none; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .btn-add:hover { background: #0082f3; }
     .card.selected .btn-add { background: #1e293b; color: #4ade80; border: 1px solid #4ade80; }
-    .cart-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #0f172a;
-      border-top: 2px solid var(--whatsapp);
-      padding: 12px 16px;
-      display: none;
-      justify-content: center;
-      z-index: 100;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 6, 14, 0.85); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #111827; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 16px; max-width: 420px; width: 100%; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); animation: popIn 0.18s ease; }
+    @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-top { position: relative; background: #050811; display: flex; justify-content: center; padding: 16px; }
+    .modal-top img { width: 210px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.7); }
+    .modal-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: rgba(17, 24, 39, 0.9); color: #fff; font-size: 1.1rem; cursor: pointer; }
+    .modal-body { padding: 16px; text-align: center; }
+    .modal-body h2 { font-size: 1.15rem; margin-bottom: 10px; color: #fff; }
+    .modal-meta { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .modal-meta span { background: #1e293b; padding: 5px 10px; border-radius: 8px; font-size: 0.82rem; color: #cbd5e1; }
+    .modal-btn { width: 100%; padding: 12px; font-size: 0.95rem; border-radius: 10px; }
+    .scroll-top { position: fixed; right: 16px; bottom: 82px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--accent-glow); background: rgba(17, 24, 39, 0.92); color: #fff; font-size: 1.2rem; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 90; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6); }
+    .scroll-top.show { display: flex; }
+    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 2px solid var(--whatsapp); padding: 12px 16px; display: none; justify-content: center; z-index: 100; }
     .cart-bar.active { display: flex; }
     .cart-inner { width: 100%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .cart-summary { font-size: 0.9rem; }
@@ -140,17 +98,27 @@
 </head>
 <body>
 <header>
-  <h1>🎮 Catálogo Digital PS4</h1>
-  <p>Selecciona los juegos que deseas y envía tu lista con el cálculo automático de espacio</p>
+  <div class="header-inner">
+    <img src="logo_empresa.png" alt="Nómadas Play" class="brand-logo" />
+    <div class="header-titles">
+      <h1>Nómadas Play • Catálogo PS4</h1>
+      <p>Toca las carátulas para ver detalles o arma tu lista por WhatsApp</p>
+    </div>
+  </div>
 </header>
+
+<section class="featured-section" id="featuredSection" style="display:none;">
+  <div class="section-label">🔥 Destacados del Catálogo</div>
+  <div class="featured-track" id="featuredTrack"></div>
+</section>
 
 <div class="controls">
   <input type="text" id="searchInput" placeholder="🔍 Buscar juego (ej. God of War, FIFA, Crash...)" />
-  <select id="genreFilter"><option value="">Todos los géneros</option></select>
   <select id="playersFilter">
     <option value="">Todos los jugadores</option>
     <option value="1">1 Jugador</option>
-    <option value="multi">2 o más jugadores (Local)</option>
+    <option value="2">2 Jugadores</option>
+    <option value="4">4 Jugadores (Hasta 4)</option>
   </select>
   <select id="sortFilter">
     <option value="az">Orden: A - Z</option>
@@ -159,14 +127,36 @@
   </select>
 </div>
 
+<div class="pills-wrap" id="genrePills"></div>
+
 <div class="stats-bar">
   <span id="countText">Cargando catálogo...</span>
-  <span>Toca "+ Seleccionar" para armar tu pedido</span>
+  <span>Toca la portada para ampliar</span>
 </div>
 
 <main class="grid" id="gamesGrid">
   <div class="loader">Cargando juegos desde la base de datos...</div>
 </main>
+
+<div class="modal-backdrop" id="gameModal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-top">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <img id="modalImg" src="" alt="" />
+    </div>
+    <div class="modal-body">
+      <h2 id="modalTitle"></h2>
+      <div class="modal-meta">
+        <span id="modalGenre"></span>
+        <span id="modalPlayers"></span>
+        <span id="modalWeight"></span>
+      </div>
+      <button class="btn-add modal-btn" id="modalActionBtn"></button>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Subir arriba">↑</button>
 
 <div class="cart-bar" id="cartBar">
   <div class="cart-inner">
@@ -181,14 +171,21 @@
 </div>
 
 <script>
-  const SHEET_ID = "2PACX-1vSJL3jF3dVz7FYPHTRISOmT13DD5AokkaDGlFb0K2iucBf8a1QESqMGhapM5MgKIqvTml2h7U9rmQpo";
   const SHEET_CSV_URL = "juegos.csv";
   const WHATSAPP_NUMBER = "584125407918";
   const FOLDER_IMAGES = "portadas/";
   const WA_BASE = "https://wa.me" + "/";
 
+  const FEATURED_KEYWORDS = [
+    "black ops 6", "fc 27", "god of war - ragnarok", "grand theft auto v",
+    "red dead redemption 2", "spiderman", "mortal kombat 11", "elden ring",
+    "resident evil 4", "gran turismo 7", "dragon ball", "it takes two"
+  ];
+
   let allGames = [];
   let selectedGames = new Map();
+  let activeGenre = "";
+  let currentModalId = null;
 
   function parseCSV(text) {
     const rows = [];
@@ -231,32 +228,61 @@
         imagen: r[idxImagen] || ''
       }));
 
-      const genres = [...new Set(allGames.map(g => g.genero).filter(Boolean))].sort();
-      const select = document.getElementById('genreFilter');
-      genres.forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g;
-        opt.textContent = g;
-        select.appendChild(opt);
-      });
-
+      renderFeatured();
+      renderGenrePills();
       renderGames();
     } catch (err) {
-      document.getElementById('gamesGrid').innerHTML = '<div class="loader">Error al conectar con Google Sheets (' + err.message + ').</div>';
+      document.getElementById('gamesGrid').innerHTML = '<div class="loader">Error al cargar juegos.csv (' + err.message + ').</div>';
     }
+  }
+
+  function renderFeatured() {
+    const featured = [];
+    FEATURED_KEYWORDS.forEach(kw => {
+      const found = allGames.find(g => g.nombre.toLowerCase().includes(kw) && !featured.includes(g));
+      if (found) featured.push(found);
+    });
+    if (featured.length === 0) return;
+
+    document.getElementById('featuredSection').style.display = 'block';
+    document.getElementById('featuredTrack').innerHTML = featured.map(g => `
+      <div class="feat-card" onclick="openModal(${g.id})">
+        <img src="${FOLDER_IMAGES}${g.imagen}" alt="${g.nombre}" loading="lazy" />
+        <div class="feat-title">${g.nombre}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderGenrePills() {
+    const genres = [...new Set(allGames.map(g => g.genero).filter(Boolean))].sort();
+    const wrap = document.getElementById('genrePills');
+    let html = `<button class="pill ${activeGenre === '' ? 'active' : ''}" onclick="selectGenre('')">Todos</button>`;
+    genres.forEach(g => {
+      html += `<button class="pill ${activeGenre === g ? 'active' : ''}" onclick="selectGenre('${g}')">${g}</button>`;
+    });
+    wrap.innerHTML = html;
+  }
+
+  function selectGenre(g) {
+    activeGenre = g;
+    renderGenrePills();
+    renderGames();
   }
 
   function renderGames() {
     const q = document.getElementById('searchInput').value.toLowerCase().trim();
-    const genre = document.getElementById('genreFilter').value;
     const players = document.getElementById('playersFilter').value;
     const sort = document.getElementById('sortFilter').value;
 
     let filtered = allGames.filter(g => {
       const matchName = g.nombre.toLowerCase().includes(q);
-      const matchGenre = !genre || g.genero === genre;
-      const isMulti = g.jugadores.includes('2') || g.jugadores.includes('4');
-      const matchPlayers = !players || (players === '1' && !isMulti) || (players === 'multi' && isMulti);
+      const matchGenre = !activeGenre || g.genero === activeGenre;
+      const is2P = g.jugadores.includes('2');
+      const is4P = g.jugadores.includes('4');
+      const matchPlayers = !players ||
+        (players === '1' && !is2P && !is4P) ||
+        (players === '2' && is2P) ||
+        (players === '4' && is4P);
       return matchName && matchGenre && matchPlayers;
     });
 
@@ -277,13 +303,13 @@
       const isMulti = g.jugadores.includes('2') || g.jugadores.includes('4');
       return `
         <div class="card ${isSelected ? 'selected' : ''}">
-          <div class="cover-wrap">
+          <div class="cover-wrap" onclick="openModal(${g.id})">
             <img src="${FOLDER_IMAGES}${g.imagen}" alt="${g.nombre}" loading="lazy" />
             <span class="badge-gb">${g.peso} GB</span>
           </div>
           <div class="info">
             <div>
-              <div class="title">${g.nombre}</div>
+              <div class="title" onclick="openModal(${g.id})">${g.nombre}</div>
               <div class="tags" style="margin-top:6px;">
                 <span class="tag">${g.genero}</span>
                 <span class="tag ${isMulti ? 'multi' : ''}">${g.jugadores}</span>
@@ -296,6 +322,38 @@
         </div>
       `;
     }).join('');
+  }
+
+  function openModal(id) {
+    const g = allGames.find(item => item.id === id);
+    if (!g) return;
+    currentModalId = id;
+    document.getElementById('modalImg').src = FOLDER_IMAGES + g.imagen;
+    document.getElementById('modalTitle').textContent = g.nombre;
+    document.getElementById('modalGenre').textContent = "🎮 " + g.genero;
+    document.getElementById('modalPlayers').textContent = "👥 " + g.jugadores;
+    document.getElementById('modalWeight').textContent = "💾 " + g.peso + " GB";
+    updateModalButton();
+    document.getElementById('gameModal').classList.add('open');
+  }
+
+  function updateModalButton() {
+    if (currentModalId === null) return;
+    const btn = document.getElementById('modalActionBtn');
+    const isSel = selectedGames.has(currentModalId);
+    btn.textContent = isSel ? "✓ Quitar de mi lista" : "+ Agregar a mi lista";
+    btn.style.background = isSel ? "#1e293b" : "#0070d1";
+    btn.style.color = isSel ? "#4ade80" : "#ffffff";
+    btn.style.border = isSel ? "1px solid #4ade80" : "none";
+    btn.onclick = () => {
+      toggleGame(currentModalId);
+      updateModalButton();
+    };
+  }
+
+  function closeModal() {
+    document.getElementById('gameModal').classList.remove('open');
+    currentModalId = null;
   }
 
   function toggleGame(id) {
@@ -329,12 +387,17 @@
     const totalRounded = totalGB.toFixed(2);
     document.getElementById('cartCount').textContent = `${selectedGames.size} juego${selectedGames.size > 1 ? 's' : ''}`;
     document.getElementById('cartGB').textContent = `${totalRounded} GB`;
-    const msg = `¡Hola! Me interesan estos juegos de PS4 del catálogo:\n\n${lines.join('\n')}\n\n*Total:* ${selectedGames.size} juegos (${totalRounded} GB)`;
+    const msg = `¡Hola! Me interesan estos juegos de PS4 del catálogo de Nómadas Play:\n\n${lines.join('\n')}\n\n*Total:* ${selectedGames.size} juegos (${totalRounded} GB)`;
     document.getElementById('waBtn').href = `${WA_BASE}${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   }
 
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTopBtn');
+    if (window.scrollY > 400) btn.classList.add('show');
+    else btn.classList.remove('show');
+  });
+
   document.getElementById('searchInput').addEventListener('input', renderGames);
-  document.getElementById('genreFilter').addEventListener('change', renderGames);
   document.getElementById('playersFilter').addEventListener('change', renderGames);
   document.getElementById('sortFilter').addEventListener('change', renderGames);
 
