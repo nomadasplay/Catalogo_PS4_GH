@@ -34,7 +34,7 @@ Call of Duty - Advanced Warfare,PS4,Disparos,2 Jugadores,55.11,call_of_duty_adva
 Call of Duty - Black OPS,PS4,Disparos,2 Jugadores,22.95,call_of_duty_black_ops.webp
 Call of Duty - Black OPS 6,PS4,Disparos,2 Jugadores,240.54,call_of_duty_black_ops_6.webp
 Call of Duty - Black OPS II,PS4,Disparos,1-4 Jugadores,30.29,call_of_duty_black_ops_ii.webp
-Call of Duty - Black OPS V Cold War 'ES,PS4,Disparos,2 Jugadores,155.29,call_of_duty_black_ops_v_cold_war.webp
+Call of Duty - Black OPS V Cold War,PS4,Disparos,2 Jugadores,155.29,call_of_duty_black_ops_v_cold_war.webp
 Call of Duty - Ghosts (Gold Edition),PS4,Disparos,2 Jugadores,51.9,call_of_duty_ghosts.webp
 Call of Duty - Modern Warfare,PS4,Disparos,2 Jugadores,179.48,call_of_duty_modern_warfare.webp
 Call of Duty - Modern Warfare II,PS4,Disparos,2 Jugadores,179.48,call_of_duty_modern_warfare_2.webp
@@ -81,7 +81,7 @@ Disney Epic Mickey (Rebrushed),PS4,Plataformas,1 Jugador,21.51,disney_epic_micke
 Disney Infinity 3.0 Edition,PS4,Familiar,2 Jugadores,13.11,disney_infinity_3_0_edition.webp
 DMC (Devil May Cry) (Definitive Edition),PS4,Acción,1 Jugador,17.21,dmc.webp
 Dragon Ball - Xenoverse 2,PS4,Lucha,2 Jugadores,35.3,dragon_ball_xenoverse_2.webp
-Dragon Ball FighterZ,PS4,Lucha,2 Jugadores,6.61,dragon_ball_fighter_of_z.webp
+Dragon Ball - FighterZ,PS4,Lucha,2 Jugadores,6.61,dragon_ball_fighter_of_z.webp
 Dragon Ball Z - Budokai Tenkaichi 4,PS4,Lucha,2 Jugadores,4.24,dragon_ball_z_budokai_tenkaichi_4.webp
 Dragon Ball Z - Kakarot,PS4,RPG,1 Jugador,74.09,dragon_ball_z_kakarot.webp
 DreamWorks Dragones - Leyendas de los Nueve Reinos,PS4,Familiar,1 Jugador,6.12,dreamworks_dragones_leyendas_de_los_nueve_reinos.webp
@@ -105,8 +105,8 @@ FC 27,PS4,Deportes,1-4 Jugadores,64.04,fc_27.webp
 FIA European Truck Racing Championship,PS4,Carreras,2 Jugadores,10.45,fia_european_truck_racing_championship.webp
 Final Fight Streetwise (PS2),PS4,Acción,2 Jugadores,2.49,final_fight_streetwise.webp
 Fishing Sim World,PS4,Simulación,1 Jugador,26.4,fishing_sim_world.webp
-Five Nights at Freddys - Help Wanted,PS4,Terror,1 Jugador,9.63,five_nights_at_freddys_help_wanted.webp
-Five Nights at Freddys - Security Breach,PS4,Terror,1 Jugador,29.25,five_nights_at_freddys_security_breach.webp
+Five Nights at Freddy's - Help Wanted,PS4,Terror,1 Jugador,9.63,five_nights_at_freddys_help_wanted.webp
+Five Nights at Freddy's - Security Breach,PS4,Terror,1 Jugador,29.25,five_nights_at_freddys_security_breach.webp
 Friday 13th - The Game,PS4,Terror,1 Jugador,25.36,friday_13th_the_game.webp
 Funko Fusion,PS4,Acción,1 Jugador,40.47,funko_fusion.webp
 Gabby's Dollhouse - Ready to Party,PS4,Familiar,2 Jugadores,2.88,gabby_s_dollhouse_ready_to_party.webp
@@ -172,7 +172,7 @@ Life is Strange (I),PS4,Aventura,1 Jugador,35.78,life_is_strange.webp
 Life is Strange 2 (IV),PS4,Aventura,1 Jugador,52.17,life_is_strange_2.webp
 Little Nightmares (Complete Edition),PS4,Terror,1 Jugador,3.83,little_nightmares.webp
 Little Nightmares II,PS4,Terror,1 Jugador,7.13,little_nightmares_ii.webp
-Little Nightmares III,PS4,Terror,1 Jugador,24.25,little_nightmares_iii.webp
+Little Nightmares III (Deluxe Edition),PS4,Terror,1 Jugador,24.25,little_nightmares_iii.webp
 LOL Surprise - BBs Born to Travel,PS4,Familiar,1-4 Jugadores,2.47,lol_surprise_bbs_born_to_travel.webp
 Los Sims 4,PS4,Simulación,1 Jugador,29.5,los_sims_4.webp
 Mad Max,PS4,Acción,1 Jugador,31.39,mad_max.webp
@@ -196,7 +196,7 @@ Monster Hunter - Rise Sunbreak,PS4,RPG,1 Jugador,36.04,monster_hunter_rise_sunbr
 Monster Hunter World - Iceborn (Master Edition),PS4,RPG,1 Jugador,54.82,monster_hunter_world_iceborn.webp
 Monster Jam - Showdown,PS4,Carreras,2 Jugadores,19.9,monster_jam_showdown.webp
 Monster Truck Championship,PS4,Carreras,1 Jugador,6.57,monster_truck_championship.webp
-Mortal Kombat 11 - Ultimate,PS4,Lucha,2 Jugadores,70.24,mortal_kombat_11_ultimate.webp
+Mortal Kombat 11 (Ultimate),PS4,Lucha,2 Jugadores,70.24,mortal_kombat_11_ultimate.webp
 MotoGP 25,PS4,Carreras,2 Jugadores,36.89,motogp_25.webp
 MX vs ATV - Legends,PS4,Carreras,2 Jugadores,24.3,mx_vs_atv_legends.webp
 My first Gran Turismo,PS4,Carreras,2 Jugadores,9.59,my_first_gran_turismo.webp
@@ -257,8 +257,8 @@ Skylanders - SuperChargers,PS4,Familiar,2 Jugadores,15.85,skylanders_supercharge
 Skylanders - Swap Force,PS4,Familiar,2 Jugadores,14.37,skylanders_swap_force.webp
 Skyrim (Anniversary Edition),PS4,RPG,1 Jugador,43.19,skyrim.webp
 Sleeping Dogs (Definitive Edition),PS4,Acción,1 Jugador,17.5,sleeping_dogs.webp
-Sniper - Ghost Warriors _ Contracts,PS4,Disparos,1 Jugador,13.07,sniper_ghost_warriors_contracts.webp
-Sniper - Ghost Warriors _ Contracts 2,PS4,Disparos,1 Jugador,16.28,sniper_ghost_warriors_contracts_2.webp
+Sniper _ Ghost Warriors - Contracts,PS4,Disparos,1 Jugador,13.07,sniper_ghost_warriors_contracts.webp
+Sniper _ Ghost Warriors - Contracts 2,PS4,Disparos,1 Jugador,16.28,sniper_ghost_warriors_contracts_2.webp
 SnowRunner,PS4,Simulación,1 Jugador,33.57,snowrunner.webp
 Sonic - Colors Ultimate,PS4,Plataformas,2 Jugadores,8.16,sonic_colors_ultimate.webp
 Sonic - Forces,PS4,Plataformas,1 Jugador,16.6,sonic_forces.webp
